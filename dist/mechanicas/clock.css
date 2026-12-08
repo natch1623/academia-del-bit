@@ -1,0 +1,81 @@
+.abc-clock {
+  --abc-target: #ffd481;
+  --abc-player: #a2ffe0;
+  --abc-panel: #10172a;
+  display: grid;
+  gap: .75rem;
+  color: #f4f4ff;
+}
+
+.abc-clock :where(p, figure) { margin: 0; }
+.abc-station { color: #bbcbe5; font-size: .875rem; }
+.abc-rhythms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+.abc-label {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: .15rem .45rem;
+  padding: .55rem .7rem;
+  min-width: 0;
+  border: 1px solid #4a546f;
+  border-radius: .65rem;
+  background: var(--abc-panel);
+  color: #eef4ff;
+  font-size: .86rem;
+}
+
+.abc-label strong { grid-column: 2; font-weight: 650; }
+.abc-lamp {
+  grid-row: span 2;
+  display: inline-block;
+  border-radius: 50%;
+  width: .7rem;
+  aspect-ratio: 1;
+  background: currentColor;
+  box-shadow: 0 0 .8rem currentColor;
+}
+
+.abc-target { color: var(--abc-target); }
+.abc-actual { color: var(--abc-player); }
+
+.abc-scope {
+  border: 1px solid #4a546f;
+  border-radius: .75rem;
+  padding: .65rem;
+  background-color: var(--abc-panel);
+}
+
+.abc-scope svg {
+  display: block;
+  width: 100%;
+  min-height: 5.4rem;
+  overflow: hidden;
+  background-image: repeating-linear-gradient(90deg, #7786b335 0 1px, transparent 1px 10%);
+}
+
+.abc-scope figcaption { color: #bfc9e2; margin-top: .4rem; font-size: .83rem; }
+.abc-trace { fill: none; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.abc-reference { stroke: var(--abc-target); }
+.abc-attempt { stroke: var(--abc-player); }
+.abc-attempt[data-dense] { stroke-dasharray: 3 2; }
+
+.abc-bench { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+.abc-knob { display: grid; align-items: start; gap: .2rem; color: #eef4ff; font-weight: 650; }
+.abc-knob select,
+.abc-send {
+  min-width: 0;
+  min-height: 44px;
+  border: 1px solid #657499;
+  border-radius: .5rem;
+  font: inherit;
+}
+
+.abc-knob select { padding: .2rem .36rem; background: #172038; color: #f4f4ff; }
+.abc-knob select:disabled { opacity: .65; }
+.abc-send { justify-self: start; padding-inline: .85rem; background: var(--abc-player); color: #10241c; font-weight: 760; cursor: pointer; }
+.abc-send:disabled { cursor: default; opacity: .65; }
+.abc-clock :where(select, button, summary):focus-visible { outline: 2px solid var(--abc-target); outline-offset: 2px; }
+.abc-status { min-height: 2.5em; font-size: .94rem; }
+.abc-explanation { color: #c6d0e7; font-size: .9rem; }
+.abc-explanation summary { cursor: pointer; }
+.abc-explanation p { max-width: 62ch; margin-top: .35rem; }
