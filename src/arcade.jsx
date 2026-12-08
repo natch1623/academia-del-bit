@@ -3,6 +3,7 @@ import {createRoot} from "react-dom/client";
 import {CityNetwork} from "./network.jsx";
 import {Coverage} from "./coverage.jsx";
 import {bench} from "./bench.js";
+import {useArcadeAudio} from "./audio.js";
 import {notes} from "../dist/study.js";
 import {
   completed, clearedRanks, firstAvailableRank, games, gamesById, gameUrl,
@@ -15,7 +16,14 @@ const gallery = [
   "marquesina", "orbit", "pulso-faro", "aduana", "grua", "tren-binario",
 ].map(id => gamesById.get(id));
 
-function Header({study, sound, toggleSound}) {
+function Header({study, audio}) {
+  const soundLabels = {
+    off:["Activar", "Activar sonido y oír la prueba"],
+    pending:["Iniciar", "Iniciar sonido y oír la prueba"],
+    on:["Activado", "Silenciar sonido"],
+    blocked:["Reintentar", "Reintentar sonido"],
+  };
+  const [label, description] = soundLabels[audio.status];
   return (
     <header className="topbar">
       <div className="topbar-content">
@@ -24,9 +32,11 @@ function Header({study, sound, toggleSound}) {
           <a aria-current={study ? undefined : "page"} href="#arcade">Arcade</a>
           <a aria-current={study ? "page" : undefined} href="#semestral">Semestral</a>
         </nav>
-        <button className="sound-control" type="button" aria-label="Sonido" aria-pressed={sound} onClick={toggleSound}>
+        <button className="sound-control" type="button" aria-label={description}
+          aria-pressed={audio.status === "on"} data-audio-state={audio.status}
+          data-audio-playing={audio.playing} data-audio-signal={audio.signal} onClick={audio.toggle}>
           <span aria-hidden="true" className="sound-bars"><i /><i /><i /><i /></span>
-          Sonido <b>{sound ? "sí" : "no"}</b>
+          Sonido <b>{label}</b>
         </button>
       </div>
     </header>
@@ -147,8 +157,8 @@ function Board({game, level, attempt, feedback, setFeedback, registerWin, soundE
     let finished = false;
     setInstruction(game.description);
     setEffect(null);
-    const display = (kind, playSound = true) => {
-      if (playSound) soundEffect(kind);
+    const display = kind => {
+      soundEffect(kind);
       setEffect({kind, num: ++serial.current});
     };
     const cleanup = game.create({
@@ -168,8 +178,15 @@ function Board({game, level, attempt, feedback, setFeedback, registerWin, soundE
         display("win");
       },
     });
+    const controlSound = event => {
+      if (event.type === "change" ? event.target.matches("select, input") : event.target.closest("button")) soundEffect("ui");
+    };
+    mount.addEventListener("click", controlSound);
+    mount.addEventListener("change", controlSound);
     return () => {
       active = false;
+      mount.removeEventListener("click", controlSound);
+      mount.removeEventListener("change", controlSound);
       if (typeof cleanup === "function") cleanup();
       mount.replaceChildren();
     };
@@ -282,9 +299,7 @@ function App() {
   const [hash, setHash] = useState(location.hash);
   const [progress, setProgress] = useState(readProgress);
   const [filter, setFilter] = useState("todos");
-  const [sound, setSound] = useState(false);
-  const soundEnabled = useRef(false);
-  const audio = useRef();
+  const audio = useArcadeAudio();
 
   useEffect(() => {
     const change = () => setHash(location.hash);
@@ -328,43 +343,14 @@ function App() {
     }
   }, [progress]);
 
-  const soundEffect = useCallback(kind => {
-    if (!soundEnabled.current || !window.AudioContext) return;
-    try {
-      const ctx = audio.current ??= new AudioContext();
-      if (ctx.state === "suspended") void ctx.resume().catch(() => {});
-      const frequencies = kind === "win" ? [392, 523, 659, 784] : kind === "fail" || kind === "miss" ? [195, 147] : [440];
-      frequencies.forEach((pitch, index) => {
-        const at = ctx.currentTime + index * .085;
-        const oscillator = ctx.createOscillator();
-        const gain = ctx.createGain();
-        oscillator.type = "triangle";
-        oscillator.frequency.value = pitch;
-        gain.gain.setValueAtTime(.037, at);
-        gain.gain.exponentialRampToValueAtTime(.001, at + .14);
-        oscillator.connect(gain).connect(ctx.destination);
-        oscillator.start(at);
-        oscillator.stop(at + .16);
-      });
-    } catch {
-      // Some browsers mute Web Audio until further interaction.
-    }
-  }, []);
-
-  function toggleSound() {
-    soundEnabled.current = !soundEnabled.current;
-    setSound(soundEnabled.current);
-    soundEffect("tick");
-  }
-
   return <>
     <a className="skip" href="#content" onClick={event => {
       event.preventDefault();
       document.getElementById("content").focus();
     }}>Ir al contenido</a>
-    <Header {...{study, sound, toggleSound}} />
+    <Header {...{study, audio}} />
     <main id="content" tabIndex={-1}>
-      {game ? <Play key={`${game.id}-${level}-${study}`} {...{game, level, study, progress, saveRank, soundEffect}} />
+      {game ? <Play key={`${game.id}-${level}-${study}`} {...{game, level, study, progress, saveRank}} soundEffect={audio.play} />
         : study ? <Study progress={progress} /> : <Home {...{progress, filter, setFilter}} />}
     </main>
     <footer className="footer"><div className="wrap"><b>La Academia del Bit</b><a href="clasico.html">Abrir arcade clásico</a></div></footer>

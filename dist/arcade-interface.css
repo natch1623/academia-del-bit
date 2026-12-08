@@ -42,8 +42,9 @@ h1:focus,h2:focus,main:focus {outline:none}
 .sound-bars i {background:#a694b4;width:2px;height:5px}
 .sound-bars i:nth-child(2) {height:11px}
 .sound-bars i:nth-child(3) {height:8px}
-.sound-control[aria-pressed=true] .sound-bars i {background:var(--amber);animation:equalizer .65s ease-in-out alternate infinite}
-.sound-control[aria-pressed=true] .sound-bars i:nth-child(2) {animation-delay:-.3s}
+.sound-control[data-audio-state=on] .sound-bars i {background:var(--amber)}
+.sound-control[data-audio-playing=true] .sound-bars i {animation:equalizer .25s ease-in-out alternate infinite}
+.sound-control[data-audio-playing=true] .sound-bars i:nth-child(2) {animation-delay:-.13s}
 
 .hero {position:relative;isolation:isolate;border-bottom:1px solid #54434c;background:#281737}
 .hero-art {position:absolute;z-index:-1;inset:0;background:url("art/ciudad.webp") center 47%/cover no-repeat}
