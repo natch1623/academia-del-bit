@@ -10,6 +10,7 @@ import {karnaughGames} from "../dist/mechanicas/karnaugh.js";
 import {sequentialGames} from "../dist/mechanicas/sequential.js";
 import {integratedGames} from "../dist/mechanicas/integrated.js";
 import {jkGames} from "../dist/mechanicas/jk-design.js";
+import {sensorGames} from "../dist/mechanicas/sensor.js";
 import {ranks, route} from "../dist/study.js";
 
 export {ranks, route};
@@ -42,11 +43,12 @@ const stations = [
   ["operacion-apagon", "mision", 90, 38, "✹"],
   ["convoy-rescate", "mision", 90, 63, "⊞"],
   ["taller-jk", "reloj", 90, 87, "JK"],
+  ["sensor-miente", "energia", 90, 14, "∿"],
 ];
 
 const mechanics = new Map(
   [...cityGames, ...signalGames, ...patternGames, ...memoryGames, ...labGames, ...adderGames, ...clockGames,
-    ...canonicalGames, ...karnaughGames, ...sequentialGames, ...integratedGames, ...jkGames]
+    ...canonicalGames, ...karnaughGames, ...sequentialGames, ...integratedGames, ...jkGames, ...sensorGames]
     .map(game => [game.id, game]),
 );
 
@@ -58,7 +60,7 @@ export const gamesById = new Map(games.map(game => [game.id, game]));
 export const gamePaths = [
   [0,1],[0,3],[1,2],[1,4],[2,6],[2,5],[3,4],[3,8],[4,5],[4,9],[5,7],[5,10],
   [6,7],[7,14],[8,9],[8,11],[9,10],[9,12],[10,14],[10,13],[11,12],[12,13],
-  [12,16],[13,15],[13,17],[14,15],[15,18],[16,17],[17,18],
+  [12,16],[13,15],[13,17],[14,15],[15,18],[16,17],[17,18],[11,19],[16,19],
 ];
 export const missions = route.flatMap(block => block.challenges);
 export const progressKey = "academia-del-bit-v4";

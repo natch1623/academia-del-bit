@@ -11,7 +11,7 @@ import {
 } from "./catalog.js";
 
 const gallery = [
-  "bateria", "forja-karnaugh", "taller-jk", "operacion-apagon", "torre-contadores", "cazador-unos",
+  "bateria", "sensor-miente", "forja-karnaugh", "taller-jk", "operacion-apagon", "torre-contadores", "cazador-unos",
   "cazador-ceros", "central-estados", "convoy-rescate", "enrutador", "spectral", "reloj", "reparacion",
   "marquesina", "orbit", "pulso-faro", "aduana", "grua", "tren-binario",
 ].map(id => gamesById.get(id));
@@ -118,6 +118,10 @@ function Study({progress}) {
         </div>
         <progress value={cleared} max={missions.length} aria-label="Progreso del semestral" />
       </div>
+      <aside className="study-jk study-sensor">
+        <div><h2>El sensor miente</h2><p>Predice, prueba el ADC y vuelve al inciso sin pistas.</p></div>
+        <a className="primary" href={gameUrl("sensor-miente", 1, true)}>Abrir inciso del sensor</a>
+      </aside>
       <aside className="study-jk">
         <div><h2>Diseña el contador de las diapositivas</h2><p>001 → 010 → 101 → 111 → 001</p></div>
         <a className="primary" href={gameUrl("taller-jk", 1, true)}>Abrir ejercicio JK</a>
@@ -144,12 +148,15 @@ function Study({progress}) {
   );
 }
 
-function Board({game, level, attempt, feedback, setFeedback, registerWin, soundEffect}) {
+function Board({game, level, attempt, feedback, setFeedback, registerWin, soundEffect, mastered}) {
   const target = useRef(null);
   const [instruction, setInstruction] = useState(game.description);
   const [effect, setEffect] = useState(null);
   const serial = useRef(0);
+  const mastery = useRef(mastered);
   const guide = bench[game.id];
+
+  useEffect(() => { mastery.current = mastered; }, [mastered]);
 
   useEffect(() => {
     const mount = target.current;
@@ -164,6 +171,7 @@ function Board({game, level, attempt, feedback, setFeedback, registerWin, soundE
     const cleanup = game.create({
       mount,
       level,
+      mastered:mastery.current,
       setInstruction(text) { if (active) setInstruction(text); },
       effect(kind) { if (active && !finished) display(kind); },
       fail(text) {
@@ -272,7 +280,7 @@ function Play({game, level, study, progress, saveRank, soundEffect}) {
           </ol>
         </aside>
         <div className="play-main">
-          <Board {...{game, level, attempt, feedback, setFeedback, registerWin, soundEffect}} />
+          <Board {...{game, level, attempt, feedback, setFeedback, registerWin, soundEffect}} mastered={completed(progress, game.id, level)} />
           <div className="results" data-result={feedback?.kind} ref={results}>
             <div role="status" aria-live="polite">
               {feedback && <p className="feedback">{feedback.text}</p>}
@@ -284,7 +292,7 @@ function Play({game, level, study, progress, saveRank, soundEffect}) {
               <button className="quiet" type="button" onClick={restart}>Reiniciar partida</button>
             </div>
           </div>
-          <details className="field-note" open={study || undefined}>
+          <details className="field-note" open={game.id === "sensor-miente" ? win || undefined : study || undefined} hidden={game.id === "sensor-miente" && !win}>
             <summary>Ficha de repaso</summary>
             <p>{tip}</p>
             <p className="reference">Material de repaso · {source}</p>

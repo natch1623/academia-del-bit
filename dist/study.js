@@ -4,7 +4,7 @@ export const route = [
   {
     title: "Introducción a los sistemas digitales",
     focus: "Valor posicional, aritmética binaria y tablas de compuertas",
-    challenges: [["bateria", 2], ["reparacion", 2], ["bateria", 7], ["aduana", 5]],
+    challenges: [["sensor-miente", 1], ["bateria", 2], ["reparacion", 2], ["bateria", 7], ["aduana", 5]],
   },
   {
     title: "Operaciones y álgebra booleana",
@@ -48,4 +48,5 @@ export const notes = {
   "operacion-apagon": ["Minitérminos, maxitérminos y circuitos equivalentes deben representar la misma tabla. En un MUX, el selector binario define el índice de la entrada elegida. En el flanco activo el registro D captura esa salida.", "Álgebra booleana, circuitos combinacionales y circuitos secuenciales"],
   "convoy-rescate": ["Paridad par significa un total par de unos contando el bit de paridad. En un bus de tres estados, Z equivale a desconectar la salida. La contención aparece si varios dispositivos conducen el bus al mismo tiempo.", "Sistemas de numeración, códigos y salidas de tres estados"],
   "taller-jk": ["Para una transición 0→0 se requiere J=0, K=X. Para 0→1, J=1, K=X. Para 1→0, J=X, K=1. Para 1→1, J=X, K=0. La X de excitación significa que ese valor puede elegirse al simplificar. El rango Legendario obliga a recuperar también los estados sin usar.", "Ejemplo y ejercicio de diseño de circuitos secuenciales de las diapositivas aportadas"],
+  "sensor-miente": ["Los bits definen el tamaño del escalón de amplitud, ΔV = rango / 2ᴺ. El muestreo define qué frecuencias se pueden reconstruir en banda base. Para un solo tono ideal, usa fs > 2f si quieres conservar ese tono. Si se pliega, su alias queda entre 0 y fs/2.", "Conversión analógico-digital · Muestreo y cuantización"],
 };

@@ -1,8 +1,8 @@
 # La Academia del Bit
 
-Arcade de Circuitos Lógicos con 19 minijuegos, 152 rangos y una ruta de 26 retos para el semestral. El progreso se guarda en el navegador.
+Arcade de Circuitos Lógicos con 20 minijuegos, 160 rangos y una ruta de 27 retos para el semestral. El progreso se guarda en el navegador.
 
-[Juega en GitHub Pages](https://natch1623.github.io/academia-del-bit/) · [Taller de diseño JK](https://natch1623.github.io/academia-del-bit/#jugar/taller-jk/1)
+[Juega en GitHub Pages](https://natch1623.github.io/academia-del-bit/) · [El sensor miente](https://natch1623.github.io/academia-del-bit/#jugar/sensor-miente/1/semestral) · [Taller de diseño JK](https://natch1623.github.io/academia-del-bit/#jugar/taller-jk/1)
 
 ## Desarrollo local
 
