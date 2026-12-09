@@ -69,7 +69,7 @@
 .guide-demo .actions {display:flex;gap:.45rem;flex-wrap:wrap}
 .guide-demo button:disabled {opacity:.52;cursor:default}
 .game-guide.classic-guide {margin:.8rem 0}
-.classic-guide summary {cursor:pointer;min-height:44px;padding:.5rem 0;color:var(--guide-accent);font-size:1.14rem;font-weight:750}
+.classic-guide summary {cursor:pointer;min-height:44px;padding:.5rem .75rem;color:var(--guide-accent);font-size:1.14rem;font-weight:750}
 .classic-guide .guide-demo p {margin:.35rem 0}
 .classic-guide .guide-example + .guide-example {margin-top:.65rem;border-top:1px solid #526774;padding-top:.45rem}
 @media(max-width:650px) {

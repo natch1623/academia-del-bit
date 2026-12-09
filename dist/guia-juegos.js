@@ -64,9 +64,9 @@ export const gameGuides = {
       "Toca sólo las celdas del grupo y pulsa Fijar grupo. Recuerda que se puede cerrar a través de un borde.",
       "Valida el circuito cuando todas las celdas objetivo estén cubiertas. En el último rango también se comprueba el número de literales."],
     [
-      [["Filas AB: 01 y 11", "Columnas CD: 00 y 01"], "En este mapa de ejemplo, los cuatro cruces de esas filas y columnas valen 1."],
-      [["Selecciona 4, 5, 12 y 13", "Fijar grupo"], "Las cuatro celdas forman un rectángulo 2 × 2. A y D cambian dentro del grupo."],
-      [["B=1", "C=0", "B C′"], "Sólo B y C quedan fijas. En SOP, el cero fijo de C se escribe negado."],
+      [["Filas AB = 00 y 01", "Columnas CD = 11 y 10"], "En este mapa aparte, los cuatro cruces de esas filas y columnas valen 1."],
+      [["Selecciona 2, 3, 6 y 7", "Fijar grupo"], "Las cuatro celdas forman un rectángulo 2 × 2. B y D cambian dentro del grupo."],
+      [["A=0 y C=1", "SOP A′ C", "POS (A + C′)"], "Si agrupas unos, el producto es A′ C. Si esas mismas posiciones fueran ceros, la suma sería (A + C′)."],
     ],
   ),
   "cazador-unos": guide(
