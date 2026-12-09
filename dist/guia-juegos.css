@@ -1,0 +1,79 @@
+.game-guide {
+  --guide-accent:var(--accent,#c5eddc);
+  border:1px solid color-mix(in srgb,var(--guide-accent) 38%,#4a3b56);
+  border-radius:.45rem;
+  background:var(--panel,#182d40);
+  margin:0 0 1rem;
+}
+.guide-header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:.6rem 1rem;
+  flex-wrap:wrap;
+  padding:.68rem .85rem;
+}
+.guide-header>div {flex:1 1 15rem}
+.guide-header h2 {
+  margin:0;
+  font:700 1.6rem/1 var(--display,system-ui,sans-serif);
+  color:var(--guide-accent);
+}
+.guide-header p {margin:.2rem 0 0;color:var(--muted,#d0d9e0);font-size:.86rem}
+.guide-header>button {flex:none}
+.guide-content {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:start;
+  gap:1rem;
+  border-top:1px solid color-mix(in srgb,var(--guide-accent) 25%,#494050);
+  padding:.85rem;
+}
+.guide-content[hidden] {display:none}
+.guide-content h3 {margin:0 0 .35rem;font-size:1rem;line-height:1.3}
+.guide-instructions h3:not(:first-child) {margin-top:.85rem}
+.guide-instructions p,.guide-instructions ol,.guide-frame p {
+  font-size:.91rem;
+  line-height:1.48;
+}
+.guide-instructions p {margin:0;color:var(--pulp,#edf3fa)}
+.guide-instructions ol {padding-left:1.2rem;margin:0}
+.guide-instructions li+li {margin-top:.3rem}
+.guide-demo {
+  border:1px solid color-mix(in srgb,var(--guide-accent) 32%,#504261);
+  border-radius:.4rem;
+  padding:.68rem;
+  min-width:0;
+  background:color-mix(in srgb,var(--guide-accent) 8%,var(--panel,#1a344b));
+}
+.guide-demo h3 {color:var(--guide-accent)}
+.guide-frame {padding:.1rem 0 .55rem}
+.guide-frame .guide-count {margin:.25rem 0;color:var(--muted,#d0d9e0);font-size:.81rem;font-weight:650}
+.guide-values {
+  display:flex;
+  flex-wrap:wrap;
+  gap:.35rem;
+  margin:.4rem 0 .48rem;
+  padding:0;
+  list-style:none;
+}
+.guide-values li {
+  border:1px solid color-mix(in srgb,var(--guide-accent) 50%,#544462);
+  border-radius:.25rem;
+  background:#20172d;
+  color:var(--guide-accent);
+  padding:.34rem .48rem;
+  font:700 .88rem/1.35 ui-monospace,monospace;
+  overflow-wrap:anywhere;
+}
+.guide-demo .actions {display:flex;gap:.45rem;flex-wrap:wrap}
+.guide-demo button:disabled {opacity:.52;cursor:default}
+.game-guide.classic-guide {margin:.8rem 0}
+.classic-guide summary {cursor:pointer;min-height:44px;padding:.5rem 0;color:var(--guide-accent);font-size:1.14rem;font-weight:750}
+.classic-guide .guide-demo p {margin:.35rem 0}
+.classic-guide .guide-example + .guide-example {margin-top:.65rem;border-top:1px solid #526774;padding-top:.45rem}
+@media(max-width:650px) {
+  .guide-content {grid-template-columns:minmax(0,1fr)}
+  .guide-header>div {flex-basis:10.5rem}
+  .guide-header>button {min-height:44px}
+}

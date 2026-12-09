@@ -3,6 +3,7 @@ import {createRoot} from "react-dom/client";
 import {CityNetwork} from "./network.jsx";
 import {Coverage} from "./coverage.jsx";
 import {bench} from "./bench.js";
+import {GameGuide} from "./game-guide.jsx";
 import {useArcadeAudio} from "./audio.js";
 import {notes} from "../dist/study.js";
 import {
@@ -148,7 +149,7 @@ function Study({progress}) {
   );
 }
 
-function Board({game, level, attempt, feedback, setFeedback, registerWin, soundEffect, mastered}) {
+function Board({game, level, attempt, feedback, setFeedback, registerWin, soundEffect, mastered, guideAvailable, setGuideAvailable}) {
   const target = useRef(null);
   const [instruction, setInstruction] = useState(game.description);
   const [effect, setEffect] = useState(null);
@@ -172,6 +173,7 @@ function Board({game, level, attempt, feedback, setFeedback, registerWin, soundE
       mount,
       level,
       mastered:mastery.current,
+      setGuideAvailable(value) { if (active) setGuideAvailable(value); },
       setInstruction(text) { if (active) setInstruction(text); },
       effect(kind) { if (active && !finished) display(kind); },
       fail(text) {
@@ -198,11 +200,12 @@ function Board({game, level, attempt, feedback, setFeedback, registerWin, soundE
       if (typeof cleanup === "function") cleanup();
       mount.replaceChildren();
     };
-  }, [game, level, attempt, registerWin, setFeedback, soundEffect]);
+  }, [game, level, attempt, registerWin, setFeedback, soundEffect, setGuideAvailable]);
 
   return (
     <div className="game-board">
       <p className="instruction">{instruction}</p>
+      {guideAvailable && <GameGuide id={game.id} />}
       <div className="cabinet" data-win={feedback?.kind === "win"} data-game={game.id}>
         {guide && <div className="bench-rail">
           <ol aria-label="Flujo del tablero">{guide.slice(0, 3).map(step => <li key={step}>{step}</li>)}</ol>
@@ -225,6 +228,7 @@ function Board({game, level, attempt, feedback, setFeedback, registerWin, soundE
 function Play({game, level, study, progress, saveRank, soundEffect}) {
   const [attempt, setAttempt] = useState(0);
   const [feedback, setFeedback] = useState(null);
+  const [guideAvailable, setGuideAvailable] = useState(game.id !== "sensor-miente");
   const results = useRef(null);
   const [tip, source] = notes[game.id];
   const back = study ? "#semestral" : "#arcade";
@@ -280,7 +284,8 @@ function Play({game, level, study, progress, saveRank, soundEffect}) {
           </ol>
         </aside>
         <div className="play-main">
-          <Board {...{game, level, attempt, feedback, setFeedback, registerWin, soundEffect}} mastered={completed(progress, game.id, level)} />
+          <Board {...{game, level, attempt, feedback, setFeedback, registerWin, soundEffect, guideAvailable, setGuideAvailable}}
+            mastered={completed(progress, game.id, level)} />
           <div className="results" data-result={feedback?.kind} ref={results}>
             <div role="status" aria-live="polite">
               {feedback && <p className="feedback">{feedback.text}</p>}
@@ -292,7 +297,8 @@ function Play({game, level, study, progress, saveRank, soundEffect}) {
               <button className="quiet" type="button" onClick={restart}>Reiniciar partida</button>
             </div>
           </div>
-          <details className="field-note" open={game.id === "sensor-miente" ? win || undefined : study || undefined} hidden={game.id === "sensor-miente" && !win}>
+          <details className="field-note" open={game.id === "sensor-miente" ? win || undefined : study || undefined}
+            hidden={game.id === "sensor-miente" && (!win || !guideAvailable)}>
             <summary>Ficha de repaso</summary>
             <p>{tip}</p>
             <p className="reference">Material de repaso · {source}</p>

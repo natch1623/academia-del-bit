@@ -106,7 +106,7 @@ function drawTrace(canvas, input, rate, bits, interval) {
   }
 }
 
-function game({mount, level, win, fail, effect, setInstruction, mastered = false}) {
+function game({mount, level, win, fail, effect, setInstruction, setGuideAvailable, mastered = false}) {
   const {original, fast, transfer, timed} = sensorScenario(level);
   const {body, output} = panel(mount, "sensor", "Práctica tipo Parcial 1 · Conversión A/D", "El sensor miente",
     "Predice qué leerá el sensor. Después aísla el problema y resuelve una variante sin el osciloscopio.");
@@ -123,8 +123,9 @@ function game({mount, level, win, fail, effect, setInstruction, mastered = false
   const recordKey = `academia-sensor-tiempo-${level}`;
   try { best = Number(localStorage.getItem(recordKey)) || null; } catch {}
 
-  function show(index, children) {
+  function show(index, children, allowGuide = index === 1) {
     if (disposeGraph) { disposeGraph(); disposeGraph = undefined; }
+    setGuideAvailable?.(allowGuide);
     output.textContent = "";
     items.forEach((item, position) => {
       item.dataset.done = String(position < index);
@@ -161,7 +162,7 @@ function game({mount, level, win, fail, effect, setInstruction, mastered = false
         next.append(action("Resolver el inciso sin abrir el laboratorio", returnToInciso, "primary"),
           action("Explorar el laboratorio", () => lab(predicted)));
         show(0, [element("h3", "", "Predicción acertada"), brief(original),
-          element("p", "sensor-question", "Puedes probar el inciso directamente o usar los controles para comprobarlo."),
+          element("p", "sensor-question", "Puedes probar el inciso directamente o abrir el laboratorio con su demostración."),
           next]);
         next.querySelector("button").focus();
       } else {
@@ -174,6 +175,7 @@ function game({mount, level, win, fail, effect, setInstruction, mastered = false
     show(0, [
       element("h3", "", "Lee el inciso y predice"),
       brief(original),
+      element("p", "mx-readout", "La demostración se abre en el laboratorio, después de tu predicción."),
       element("p", "sensor-question", "Si cambias de 8 a 16 bits y mantienes el muestreo, ¿qué pasará?"),
       labelled("Resolución de amplitud", bits),
       labelled("Frecuencia aparente", aliasControl),
@@ -305,7 +307,7 @@ function game({mount, level, win, fail, effect, setInstruction, mastered = false
     won = true;
     show(4, [element("h3", "", "Diagnóstico transferido"),
       element("p", "sensor-brief", `En la variante nueva detectaste ${format(expected)} Hz y elegiste un muestreo que conserva el tono original. Ahora puedes probarte con tiempo.`),
-      action("Revancha con tiempo", startTimed, "primary")]);
+      action("Revancha con tiempo", startTimed, "primary")], true);
     win("Rango ganado. Resolviste una variante nueva sin pistas.");
   }
 
@@ -319,7 +321,7 @@ function game({mount, level, win, fail, effect, setInstruction, mastered = false
       }
       show(4, [element("h3", "", "Revancha completada"),
         element("p", "sensor-brief", `Tiempo ${format(Math.round(seconds * 10) / 10)} s · Mejor ${format(Math.round(best * 10) / 10)} s`),
-        action("Repetir con tiempo", startTimed, "primary")]);
+        action("Repetir con tiempo", startTimed, "primary")], true);
     }, true);
   }
   prediction();
