@@ -23,7 +23,7 @@
 .guide-header>button {flex:none}
 .guide-content {
   display:grid;
-  grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);
+  grid-template-columns:minmax(0,1.14fr) minmax(0,.86fr);
   align-items:start;
   gap:1rem;
   border-top:1px solid color-mix(in srgb,var(--guide-accent) 25%,#494050);
@@ -47,6 +47,29 @@
   background:color-mix(in srgb,var(--guide-accent) 8%,var(--panel,#1a344b));
 }
 .guide-demo h3 {color:var(--guide-accent)}
+.guide-practice {
+  margin-bottom:.75rem;
+  border:1px solid color-mix(in srgb,var(--guide-accent) 52%,#504261);
+  border-radius:.4rem;
+  padding:.75rem;
+  background:color-mix(in srgb,var(--guide-accent) 9%,var(--panel,#1a344b));
+}
+.guide-practice h3 {color:var(--guide-accent)}
+.guide-practice p {margin:.35rem 0;font-size:.91rem;line-height:1.45}
+.guide-practice .guide-worked {
+  border-inline-start:3px solid var(--guide-accent);
+  padding:.38rem .55rem;
+  margin:.6rem 0 .75rem;
+  background:#20172d;
+  color:#f1eafd;
+}
+.guide-choices {border:0;padding:0;margin:0;min-width:0}
+.guide-choices legend {padding:0;margin-bottom:.35rem;font-weight:700;font-size:.9rem}
+.guide-options {display:grid;gap:.3rem}
+.guide-options button {text-align:start;min-height:44px;white-space:normal}
+.guide-options button[aria-pressed=true] {outline:1px solid var(--guide-accent);outline-offset:-2px}
+.guide-practice .guide-practice-feedback:not(:empty) {padding:.4rem .55rem;border-radius:.3rem;background:#20172d;color:#ffd185}
+.guide-practice .guide-practice-feedback[data-correct=true] {color:#8cffe9}
 .guide-frame {padding:.1rem 0 .55rem}
 .guide-frame .guide-count {margin:.25rem 0;color:var(--muted,#d0d9e0);font-size:.81rem;font-weight:650}
 .guide-values {

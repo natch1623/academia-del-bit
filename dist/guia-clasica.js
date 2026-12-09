@@ -19,10 +19,10 @@ if (ranks) {
   const instructions = node("div", "", "guide-instructions");
   const list = node("ol");
   guide.steps.forEach(step => list.append(node("li", step)));
-  instructions.append(node("h3", "Qué estás aprendiendo"), node("p", guide.concept), node("h3", "Qué tienes que hacer"), list);
+  instructions.append(node("h3", "Cómo se aplica en el juego"), node("p", guide.concept), node("h3", "Qué tienes que hacer"), list);
   const example = node("div", "", "guide-player-mount");
-  const summary = node("summary", "Cómo jugar y ver una demostración");
-  body.append(instructions, example);
+  const summary = node("summary", "Aprender y practicar");
+  body.append(example, instructions);
   box.append(summary, body);
   let stop;
   box.addEventListener("toggle", () => {

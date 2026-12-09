@@ -36,7 +36,7 @@ export const guideVisuals = {
   "forja-karnaugh": [
     grid(gray, gray, forgeValues, []),
     grid(gray, gray, forgeValues, [2,3,6,7]),
-    {...grid(gray, gray, forgeValues, [2,3,6,7], true), result:"C = 1 en las cuatro celdas"},
+    {...grid(gray, gray, forgeValues, [2,3,6,7], true), result:"A=0 y C=1 en las cuatro celdas → A′C"},
   ],
   "cazador-unos": [
     bits("110", "Fila 6 · F=1", ["A","B","C"]),

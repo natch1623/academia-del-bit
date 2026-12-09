@@ -1,4 +1,5 @@
 import {renderGuideScene} from "./guia-visual.js";
+import {guidePractice} from "./guia-practica.js";
 
 const stepDuration = 4800;
 
@@ -14,6 +15,30 @@ function button(text, className, handler) {
   control.type = "button";
   control.addEventListener("click", handler);
   return control;
+}
+
+function createPractice(id) {
+  const {rule, example, question, answers} = guidePractice(id);
+  const practice = element("section", "", "guide-practice");
+  const worked = element("p", "", "guide-worked");
+  worked.append(element("strong", "Ejemplo. "), example);
+  const choices = element("fieldset", "", "guide-choices");
+  choices.append(element("legend", question));
+  const options = element("div", "", "guide-options");
+  const feedback = element("p", "", "guide-practice-feedback");
+  feedback.setAttribute("role", "status");
+  for (const [label, reason, correct] of answers) {
+    const choice = button(label, "quiet", () => {
+      for (const option of options.children) option.setAttribute("aria-pressed", String(option === choice));
+      feedback.dataset.correct = String(Boolean(correct));
+      feedback.textContent = correct ? `Correcto. ${reason}` : `Inténtalo de nuevo. ${reason}`;
+    });
+    choice.setAttribute("aria-pressed", "false");
+    options.append(choice);
+  }
+  choices.append(options, feedback);
+  practice.append(element("h3", "Empieza por la idea"), element("p", rule), worked, choices);
+  return practice;
 }
 
 export function createGuidePlayer(mount, id, frames, close) {
@@ -49,7 +74,7 @@ export function createGuidePlayer(mount, id, frames, close) {
   frame.append(count, values, caption);
   actions.append(back, next, play, replay, finish);
   panel.append(heading, visual, frame, actions);
-  mount.replaceChildren(panel);
+  mount.replaceChildren(createPractice(id), panel);
 
   function stop() {
     window.clearTimeout(timer);

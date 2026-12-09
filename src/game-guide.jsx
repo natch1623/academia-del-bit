@@ -23,21 +23,21 @@ export function GameGuide({id}) {
       <div className="guide-header">
         <div>
           <h2>Cómo jugar</h2>
-          <p>Lee el concepto y mira cómo se mueve la señal en el ejemplo.</p>
+          <p>Empieza con un ejemplo sencillo y prueba una respuesta con explicación.</p>
         </div>
         <button className="quiet" type="button" aria-expanded={open} aria-controls={panelId} ref={toggle}
           onClick={() => setOpen(value => !value)}>
-          {open ? "Ocultar guía" : "Ver demostración"}
+          {open ? "Ocultar guía" : "Aprender y practicar"}
         </button>
       </div>
       <div className="guide-content" id={panelId} hidden={!open}>
+        <div className="guide-player-mount" ref={player} />
         <div className="guide-instructions">
-          <h3>Qué estás aprendiendo</h3>
+          <h3>Cómo se aplica en el juego</h3>
           <p>{guide.concept}</p>
           <h3>Qué tienes que hacer</h3>
           <ol>{guide.steps.map(step => <li key={step}>{step}</li>)}</ol>
         </div>
-        <div className="guide-player-mount" ref={player} />
       </div>
     </aside>
   );
